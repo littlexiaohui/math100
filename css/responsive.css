@@ -1,0 +1,261 @@
+/* 响应式样式 */
+
+/* 大屏幕设备（桌面端） */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 500px;
+    }
+}
+
+/* 中等屏幕设备（平板端） */
+@media (max-width: 991px) {
+    .container {
+        padding: 30px;
+    }
+
+    .question-text {
+        font-size: 48px;
+    }
+
+    .answer-input {
+        font-size: 26px;
+    }
+}
+
+/* 小屏幕设备（手机端） */
+@media (max-width: 767px) {
+    body {
+        padding: 15px;
+        align-items: flex-start;
+        padding-top: 30px;
+    }
+
+    .container {
+        padding: 25px;
+        min-height: auto;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+
+    .header-title {
+        font-size: 22px;
+    }
+
+    .mode-title {
+        font-size: 15px;
+    }
+
+    .mode-item {
+        padding: 16px;
+    }
+
+    .mode-item .text {
+        font-size: 14px;
+    }
+
+    .start-btn {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .question-container {
+        padding: 35px 25px;
+    }
+
+    .question-text {
+        font-size: 42px;
+    }
+
+    .answer-input {
+        font-size: 24px;
+        padding: 16px;
+    }
+
+    .submit-btn {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .exercise-header {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .result-title {
+        font-size: 24px;
+    }
+
+    .result-row {
+        padding: 10px 0;
+    }
+
+    .result-label {
+        font-size: 13px;
+    }
+
+    .result-value {
+        font-size: 16px;
+    }
+
+    .action-buttons {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+/* 超小屏幕设备 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-top: 20px;
+    }
+
+    .container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .header-title {
+        font-size: 20px;
+    }
+
+    .header-subtitle {
+        font-size: 13px;
+    }
+
+    .question-text {
+        font-size: 36px;
+    }
+
+    .answer-input {
+        font-size: 22px;
+        padding: 14px;
+    }
+
+    .question-container {
+        padding: 30px 20px;
+    }
+
+    .result-title {
+        font-size: 22px;
+    }
+
+    .mode-item {
+        padding: 14px;
+    }
+
+    .mode-item .text {
+        font-size: 13px;
+    }
+
+    .mode-item .emoji {
+        font-size: 16px;
+    }
+}
+
+/* 竖屏优化 */
+@media (max-height: 600px) {
+    body {
+        align-items: flex-start;
+        padding-top: 20px;
+    }
+
+    .container {
+        min-height: auto;
+    }
+}
+
+/* 横屏优化 */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        max-width: 600px;
+    }
+
+    .header {
+        margin-bottom: 20px;
+    }
+
+    .question-container {
+        padding: 25px 20px;
+        margin-bottom: 15px;
+    }
+
+    .question-text {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .answer-input {
+        font-size: 20px;
+        padding: 12px;
+    }
+
+    .mode-section {
+        margin-bottom: 20px;
+    }
+
+    .result-card {
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+}
+
+/* 高分辨率屏幕优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .container {
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .mode-item:hover {
+        border-color: transparent;
+        background: #f8f9fa;
+    }
+
+    .mode-item.selected {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .start-btn:hover:not(:disabled) {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .start-btn:active {
+        transform: scale(0.98);
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .answer-input {
+        font-size: 16px; /* 防止iOS自动缩放 */
+    }
+}
+
+/* 减少动画（用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

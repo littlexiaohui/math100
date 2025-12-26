@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学运算训练器 - 现代扁平风格</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        /* 首页样式 */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-size: 28-title {
+            fontpx;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .mode-section {
+            margin-bottom: 40px;
+        }
+
+        .mode-title {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .mode-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .mode-item {
+            background: white;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mode-item:hover {
+            border-color: #4facfe;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.15);
+        }
+
+        .mode-item.selected {
+            border-color: #4facfe;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .mode-item .bullet {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e8e8e8;
+            flex-shrink: 0;
+        }
+
+        .mode-item.selected .bullet {
+            background: white;
+        }
+
+        .mode-item .text {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .start-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        /* 答题页样式 */
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .question-container {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 56px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 32px;
+            text-align: center;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .answer-input:focus {
+            border-color: #4facfe;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* 结果页样式 */
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-title {
+            font-size: 32px;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .wrong-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .wrong-item {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #1a1a1a;
+            border: 2px solid #e8e8e8;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="homePage">
+            <div class="header">
+                <h1 class="header-title">╭─────────────────────╮</h1>
+                <p class="header-subtitle">数学运算训练器</p>
+                <h1 class="header-title">╰─────────────────────╯</h1>
+            </div>
+
+            <div class="mode-section">
+                <h2 class="mode-title">选择练习模式</h2>
+                <div class="mode-list">
+                    <div class="mode-item" data-mode="15">
+                        <div class="bullet"></div>
+                        <div class="text">●━━━━━ 15题</div>
+                    </div>
+                    <div class="mode-item" data-mode="25">
+                        <div class="bullet"></div>
+                        <div class="text">●━━━━ 25题</div>
+                    </div>
+                    <div class="mode-item" data-mode="35">
+                        <div class="bullet"></div>
+                        <div class="text">●━ 35题</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn">开始练习</button>
+
+            <div style="margin-top: 20px;">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 答题页 -->
+        <div id="exercisePage" class="hidden">
+            <div class="exercise-header">
+                <span id="modeDisplay">15题模式</span>
+                <span id="timer">▓▓▓ 15:32</span>
+                <span id="score">积分 720</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 60%"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">第 9 题 / 共 15 题</div>
+                <div class="question-text">47 + 38 = ?</div>
+                <input type="number" class="answer-input" placeholder="输入答案" id="answerInput">
+                <button class="submit-btn" id="submitBtn">提交答案</button>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div id="resultPage" class="hidden">
+            <div class="result-header">
+                <h1 class="result-title">╭─────────────────╮</h1>
+                <p class="result-title">练习完成！</p>
+                <h1 class="result-title">╰─────────────────╯</h1>
+            </div>
+
+            <div class="result-card">
+                <div class="result-row">
+                    <span class="result-label">总分</span>
+                    <span class="result-value">1350</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">正确率</span>
+                    <span class="result-value">90%</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">用时</span>
+                    <span class="result-value">5分32秒</span>
+                </div>
+            </div>
+
+            <div class="wrong-section">
+                <h3 class="section-title">错题详情</h3>
+                <div class="wrong-item">28 - 19 = 9 ❌ (你的答案: 8)</div>
+                <div class="wrong-item">7 × 6 = 42 ❌ (你的答案: 40)</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="restartBtn">再练一次</button>
+                <button class="btn btn-secondary" id="homeBtn">返回首页</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedMode = null;
+        let currentPage = 'home';
+
+        // 模式选择
+        document.querySelectorAll('.mode-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.mode-item').forEach(m => m.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedMode = this.dataset.mode;
+            });
+        });
+
+        // 开始按钮
+        document.getElementById('startBtn').addEventListener('click', function() {
+            if (!selectedMode) {
+                alert('请先选择一个模式！');
+                return;
+            }
+            showPage('exercise');
+        });
+
+        // 提交答案
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const answer = document.getElementById('answerInput').value;
+            if (!answer) {
+                alert('请输入答案！');
+                return;
+            }
+            // 模拟跳转到结果页
+            setTimeout(() => showPage('result'), 500);
+        });
+
+        // 重新开始
+        document.getElementById('restartBtn').addEventListener('click', function() {
+            selectedMode = null;
+            document.querySelectorAll('.mode-item').forEach(m => m.classList.remove('selected'));
+            showPage('home');
+        });
+
+        // 返回首页
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            showPage('home');
+        });
+
+        function showPage(page) {
+            currentPage = page;
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('exercisePage').classList.add('hidden');
+            document.getElementById('resultPage').classList.add('hidden');
+
+            if (page === 'home') {
+                document.getElementById('homePage').classList.remove('hidden');
+            } else if (page === 'exercise') {
+                document.getElementById('exercisePage').classList.remove('hidden');
+            } else if (page === 'result') {
+                document.getElementById('resultPage').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

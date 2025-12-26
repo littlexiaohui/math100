@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学王国 - 卡通可爱风格原型</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        /* 首页样式 */
+        .home-title {
+            text-align: center;
+            font-size: 32px;
+            color: #764ba2;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        .character {
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .mode-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mode-item:hover {
+            transform: scale(1.05);
+        }
+
+        .mode-item.selected {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .mode-item .emoji {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .mode-item .text {
+            font-size: 18px;
+        }
+
+        .start-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(250,112,154,0.4);
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 答题页样式 */
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #764ba2;
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            font-size: 18px;
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 32px;
+            text-align: center;
+            border: 3px solid #764ba2;
+            border-radius: 15px;
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .stat-item .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        /* 结果页样式 */
+        .result-title {
+            text-align: center;
+            font-size: 36px;
+            color: #764ba2;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-card h2 {
+            font-size: 48px;
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .wrong-questions {
+            background: #fff3cd;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .wrong-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="homePage">
+            <div class="character">🎒</div>
+            <h1 class="home-title">🌟 欢迎来到数学王国！ 🌟</h1>
+
+            <div class="mode-grid">
+                <div class="mode-item" data-mode="15">
+                    <div class="emoji">🍎</div>
+                    <div class="text">15题</div>
+                </div>
+                <div class="mode-item" data-mode="25">
+                    <div class="emoji">🍊</div>
+                    <div class="text">25题</div>
+                </div>
+                <div class="mode-item" data-mode="35">
+                    <div class="emoji">🍋</div>
+                    <div class="text">35题</div>
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn">🚀 开始冒险 🚀</button>
+        </div>
+
+        <!-- 答题页 -->
+        <div id="exercisePage" class="hidden">
+            <div class="exercise-header">
+                <span id="modeDisplay">15题模式</span>
+                <span id="timer">⏰ 15:32</span>
+                <span id="score">🎯 720/1500</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 60%"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">✨ 第 9 题 ✨ 共 15 题</div>
+                <div class="question-text">47 + 38 = ?</div>
+                <input type="number" class="answer-input" placeholder="输入答案" id="answerInput">
+                <button class="submit-btn" id="submitBtn">✓ 提交答案</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="value">✅9</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">❌1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">⏳5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div id="resultPage" class="hidden">
+            <div class="result-title">🎉 太棒了！你是数学小达人！ 🎉</div>
+
+            <div class="result-card">
+                <h2>🏆 成绩报告 🏆</h2>
+                <div class="result-detail">
+                    <div>
+                        <div>⭐ 总分：1350 / 1500</div>
+                        <div>✅ 正确率：90% (14/15)</div>
+                        <div>⏱️ 用时：5分32秒</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; color: #764ba2; font-size: 18px;">
+                    继续努力，你可以做得更好！💪
+                </div>
+            </div>
+
+            <div class="wrong-questions">
+                <h3 style="margin-bottom: 15px; color: #764ba2;">📝 错题分析</h3>
+                <div class="wrong-item">1️⃣ 28 - 19 = 9 ❌(你的答案: 8)</div>
+                <div class="wrong-item">2️⃣ 7 × 6 = 42 ❌(你的答案: 40)</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="restartBtn">🔄 再来一次</button>
+                <button class="btn btn-secondary" id="homeBtn">🏠 返回首页</button>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; font-size: 18px;">
+                🎈 加油！期待下次见到你！ 🎈
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedMode = null;
+        let currentPage = 'home';
+
+        // 模式选择
+        document.querySelectorAll('.mode-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.mode-item').forEach(m => m.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedMode = this.dataset.mode;
+            });
+        });
+
+        // 开始按钮
+        document.getElementById('startBtn').addEventListener('click', function() {
+            if (!selectedMode) {
+                alert('请先选择一个模式！');
+                return;
+            }
+            showPage('exercise');
+        });
+
+        // 提交答案
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const answer = document.getElementById('answerInput').value;
+            if (!answer) {
+                alert('请输入答案！');
+                return;
+            }
+            // 模拟跳转到结果页
+            setTimeout(() => showPage('result'), 500);
+        });
+
+        // 重新开始
+        document.getElementById('restartBtn').addEventListener('click', function() {
+            selectedMode = null;
+            document.querySelectorAll('.mode-item').forEach(m => m.classList.remove('selected'));
+            showPage('home');
+        });
+
+        // 返回首页
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            showPage('home');
+        });
+
+        function showPage(page) {
+            currentPage = page;
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('exercisePage').classList.add('hidden');
+            document.getElementById('resultPage').classList.add('hidden');
+
+            if (page === 'home') {
+                document.getElementById('homePage').classList.remove('hidden');
+            } else if (page === 'exercise') {
+                document.getElementById('exercisePage').classList.remove('hidden');
+            } else if (page === 'result') {
+                document.getElementById('resultPage').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Math100 - 小学生数学训练器，专注100以内整数运算练习">
+    <meta name="keywords" content="数学,小学生,加减乘除,运算训练">
+    <title>Math100 - 小学生数学训练器</title>
+
+    <!-- 样式文件 -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <!-- ==================== 首页 ==================== -->
+        <div id="homePage">
+            <div class="header">
+                <h1 class="header-title">📚 数学训练器</h1>
+                <p class="header-subtitle">专注练习，提升计算能力</p>
+            </div>
+
+            <div class="mode-section">
+                <h2 class="mode-title">🎯 选择练习模式</h2>
+                <div class="mode-list">
+                    <div class="mode-item" data-mode="15">
+                        <div class="bullet"></div>
+                        <div class="text">15题模式</div>
+                        <div class="emoji">⭐</div>
+                        <div class="best-score" id="bestScore15" style="display: none;"></div>
+                    </div>
+                    <div class="mode-item" data-mode="25">
+                        <div class="bullet"></div>
+                        <div class="text">25题模式</div>
+                        <div class="emoji">⭐⭐</div>
+                        <div class="best-score" id="bestScore25" style="display: none;"></div>
+                    </div>
+                    <div class="mode-item" data-mode="35">
+                        <div class="bullet"></div>
+                        <div class="text">35题模式</div>
+                        <div class="emoji">⭐⭐⭐</div>
+                        <div class="best-score" id="bestScore35" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn" disabled>
+                🚀 开始练习
+            </button>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 答题页 ==================== -->
+        <div id="exercisePage" class="hidden">
+            <div class="exercise-header">
+                <div class="exercise-header-item">
+                    <span class="emoji">📋</span>
+                    <span id="modeDisplay">15题</span>
+                </div>
+                <div class="exercise-header-item">
+                    <span class="emoji">⏱️</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="exercise-header-item">
+                    <span class="emoji">💯</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+
+            <div class="progress-bar" style="margin-bottom: 20px;">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">第 <span id="currentQuestion">1</span> 题 / 共 15 题</div>
+                <div class="question-text" id="questionText">47 + 38 = ?</div>
+                <input type="number" class="answer-input" placeholder="输入答案" id="answerInput" autofocus>
+                <button class="submit-btn" id="submitBtn">✓ 提交答案</button>
+            </div>
+        </div>
+
+        <!-- ==================== 结果页 ==================== -->
+        <div id="resultPage" class="hidden">
+            <div class="result-header">
+                <h1 class="result-title">
+                    🎉 练习完成
+                </h1>
+                <p class="result-subtitle">继续加油，你会做得更好！</p>
+            </div>
+
+            <div class="result-card">
+                <div class="result-row">
+                    <span class="result-label">
+                        <span class="emoji">💯</span> 总分
+                    </span>
+                    <span class="result-value" id="finalScore">90</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">
+                        <span class="emoji">✅</span> 正确率
+                    </span>
+                    <span class="result-value" id="finalAccuracy">90%</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">
+                        <span class="emoji">⏱️</span> 用时
+                    </span>
+                    <span class="result-value" id="finalTime">5分32秒</span>
+                </div>
+            </div>
+
+            <div class="grade-info" id="gradeInfo">
+                <!-- 等级信息将通过JS动态插入 -->
+            </div>
+
+            <div class="wrong-section">
+                <h3 class="section-title">
+                    <span class="emoji">📝</span> 错题分析
+                </h3>
+                <div id="wrongQuestionsList">
+                    <!-- 错题列表将通过JS动态插入 -->
+                </div>
+            </div>
+
+            <div class="recommendation" id="recommendation" style="display: none;">
+                <!-- 建议将通过JS动态插入 -->
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="restartBtn">
+                    <span class="emoji">🔄</span> 再练一次
+                </button>
+                <button class="btn btn-secondary" id="homeBtn">
+                    <span class="emoji">🏠</span> 返回首页
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/core/questionGenerator.js"></script>
+    <script src="js/core/timer.js"></script>
+    <script src="js/core/answerValidator.js"></script>
+    <script src="js/core/dataManager.js"></script>
+    <script src="js/core/wrongQuestionManager.js"></script>
+    <script src="js/core/scoreCalculator.js"></script>
+    <script src="js/ui/homePage.js"></script>
+    <script src="js/ui/exercisePage.js"></script>
+    <script src="js/ui/resultPage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
