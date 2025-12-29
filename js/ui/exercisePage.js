@@ -14,6 +14,7 @@ class ExercisePage {
         this.correctCount = 0;
         this.wrongCount = 0;
         this.questionCount = 0;
+        this.questionResults = []; // 记录每题的结果
 
         this.init();
     }
@@ -55,12 +56,16 @@ class ExercisePage {
         this.currentQuestionIndex = 0;
         this.correctCount = 0;
         this.wrongCount = 0;
+        this.questionResults = [];
 
         // 重置题目生成器
         this.questionGenerator.reset();
 
         // 生成题目列表
         this.questions = this.questionGenerator.generateQuestionList(questionCount);
+
+        // 生成进度点
+        this.generateProgressDots();
 
         // 显示答题页
         this.show();
@@ -73,6 +78,43 @@ class ExercisePage {
 
         // 显示第一题
         this.displayQuestion();
+    }
+
+    /**
+     * 生成进度点
+     */
+    generateProgressDots() {
+        const container = document.getElementById('progressDots');
+        if (!container) return;
+
+        container.innerHTML = '';
+        for (let i = 0; i < this.questionCount; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'progress-dot';
+            dot.id = `progressDot_${i}`;
+            container.appendChild(dot);
+        }
+    }
+
+    /**
+     * 更新进度点
+     */
+    updateProgressDots() {
+        for (let i = 0; i < this.questionCount; i++) {
+            const dot = document.getElementById(`progressDot_${i}`);
+            if (!dot) continue;
+
+            dot.classList.remove('current', 'completed', 'wrong');
+
+            if (i < this.currentQuestionIndex) {
+                // 已完成的题目
+                const result = this.questionResults[i];
+                dot.classList.add(result ? 'completed' : 'wrong');
+            } else if (i === this.currentQuestionIndex) {
+                // 当前题目
+                dot.classList.add('current');
+            }
+        }
     }
 
     /**
@@ -107,10 +149,11 @@ class ExercisePage {
             // 清空输入框并聚焦
             const answerInput = document.getElementById('answerInput');
             answerInput.value = '';
+            answerInput.classList.remove('correct', 'wrong');
             answerInput.focus();
 
-            // 更新进度条
-            this.updateProgress();
+            // 更新进度点
+            this.updateProgressDots();
 
             // 更新得分显示（模拟）
             const score = this.correctCount * 10;
@@ -125,10 +168,16 @@ class ExercisePage {
      * 处理提交答案
      */
     handleSubmit() {
-        const userAnswer = parseInt(document.getElementById('answerInput').value);
+        const answerInput = document.getElementById('answerInput');
+        const userAnswer = parseInt(answerInput.value);
 
         if (!userAnswer && userAnswer !== 0) {
-            alert('请输入答案！');
+            // 轻微震动反馈
+            answerInput.style.animation = 'none';
+            answerInput.offsetHeight; // 触发重绘
+            answerInput.style.animation = 'wrongShake 0.5s ease';
+            answerInput.placeholder = '快写下答案吧！';
+            answerInput.focus();
             return;
         }
 
@@ -139,14 +188,23 @@ class ExercisePage {
         question.userAnswer = userAnswer;
         question.isCorrect = result.isCorrect;
 
+        // 记录结果用于进度点显示
+        this.questionResults[this.currentQuestionIndex] = result.isCorrect;
+
         if (result.isCorrect) {
             this.correctCount++;
+            // 正确动画
+            answerInput.classList.add('correct');
         } else {
             this.wrongCount++;
+            // 错误动画
+            answerInput.classList.add('wrong');
         }
 
-        // 专注模式：不显示即时反馈，直接进入下一题
-        this.nextQuestion();
+        // 短暂延迟后进入下一题
+        setTimeout(() => {
+            this.nextQuestion();
+        }, 400);
     }
 
     /**
@@ -208,7 +266,10 @@ class ExercisePage {
      */
     updateProgress() {
         const progress = ((this.currentQuestionIndex + 1) / this.questions.length) * 100;
-        document.getElementById('progressFill').style.width = progress + '%';
+        const progressFill = document.getElementById('progressFill');
+        if (progressFill) {
+            progressFill.style.width = progress + '%';
+        }
     }
 
     /**
@@ -243,6 +304,7 @@ class ExercisePage {
         this.correctCount = 0;
         this.wrongCount = 0;
         this.questions = [];
+        this.questionResults = [];
         this.timer.reset();
     }
 }

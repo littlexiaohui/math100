@@ -46,6 +46,9 @@ class ResultPage {
         const report = this.scoreCalculator.generateReport(exerciseData);
         console.log('成绩报告', report);
 
+        // 更新结果图标和标题
+        this.updateResultHeader(report);
+
         // 更新成绩显示
         this.updateScoreDisplay(report);
 
@@ -57,24 +60,80 @@ class ResultPage {
     }
 
     /**
+     * 更新结果页标题区域
+     * @param {Object} report - 成绩报告
+     */
+    updateResultHeader(report) {
+        const resultEmoji = document.getElementById('resultEmoji');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultSubtitle = document.getElementById('resultSubtitle');
+
+        // 根据成绩选择合适的emoji和文案
+        const resultData = this.getResultContent(report.accuracy);
+
+        if (resultEmoji) resultEmoji.textContent = resultData.emoji;
+        if (resultTitle) resultTitle.textContent = resultData.title;
+        if (resultSubtitle) resultSubtitle.textContent = resultData.subtitle;
+    }
+
+    /**
+     * 根据成绩获取结果内容
+     * @param {number} accuracy - 正确率
+     * @returns {Object} 结果内容
+     */
+    getResultContent(accuracy) {
+        if (accuracy === 100) {
+            return {
+                emoji: '🏆',
+                title: '太厉害了！',
+                subtitle: '全对！你是数学小天才！'
+            };
+        } else if (accuracy >= 90) {
+            return {
+                emoji: '🌟',
+                title: '非常优秀！',
+                subtitle: '差一点就满分了，继续保持！'
+            };
+        } else if (accuracy >= 80) {
+            return {
+                emoji: '😊',
+                title: '表现不错！',
+                subtitle: '再接再厉，可以做得更好！'
+            };
+        } else if (accuracy >= 60) {
+            return {
+                emoji: '💪',
+                title: '继续加油！',
+                subtitle: '有进步空间，多练习会更好！'
+            };
+        } else {
+            return {
+                emoji: '📚',
+                title: '勤能补拙',
+                subtitle: '多练习几次，你一定可以进步的！'
+            };
+        }
+    }
+
+    /**
      * 更新成绩显示
      * @param {Object} report - 成绩报告
      */
     updateScoreDisplay(report) {
         console.log('更新成绩显示', report);
 
-        // 总分
+        // 总分 - 带数字滚动动画
         const scoreElement = document.getElementById('finalScore');
         console.log('finalScore元素:', scoreElement);
         if (scoreElement) {
-            scoreElement.textContent = report.score;
+            this.animateNumber(scoreElement, 0, report.score, 1000);
             console.log('设置总分:', report.score);
         }
 
         // 正确率
         const accuracyElement = document.getElementById('finalAccuracy');
         if (accuracyElement) {
-            accuracyElement.textContent = report.accuracy + '%';
+            this.animateNumber(accuracyElement, 0, report.accuracy, 1000, '%');
         }
 
         // 用时
@@ -83,15 +142,60 @@ class ResultPage {
             timeElement.textContent = report.totalTime;
         }
 
-        // 成绩等级
+        // 成绩等级 - 使用徽章样式
         const gradeElement = document.getElementById('gradeInfo');
         console.log('gradeInfo元素:', gradeElement);
         if (gradeElement) {
+            const gradeClass = this.getGradeClass(report.accuracy);
             gradeElement.innerHTML = `
-                <span style="color: ${report.grade.color}">${report.grade.emoji} ${report.grade.level}</span>
-                <p style="margin-top: 10px; font-size: 14px;">${report.grade.message}</p>
+                <div class="grade-badge ${gradeClass}">
+                    ${report.grade.emoji} ${report.grade.level}
+                </div>
+                <p style="margin-top: 10px; font-size: 14px; color: var(--color-text-secondary);">${report.grade.message}</p>
             `;
         }
+    }
+
+    /**
+     * 获取等级样式类名
+     * @param {number} accuracy - 正确率
+     * @returns {string} 样式类名
+     */
+    getGradeClass(accuracy) {
+        if (accuracy >= 90) return 'excellent';
+        if (accuracy >= 75) return 'good';
+        if (accuracy >= 60) return 'average';
+        return 'needs-practice';
+    }
+
+    /**
+     * 数字滚动动画
+     * @param {HTMLElement} element - 目标元素
+     * @param {number} start - 起始值
+     * @param {number} end - 结束值
+     * @param {number} duration - 动画时长
+     * @param {string} suffix - 后缀
+     */
+    animateNumber(element, start, end, duration, suffix = '') {
+        const startTime = performance.now();
+        const isPercentage = suffix === '%';
+
+        const animate = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // 使用缓动函数
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(start + (end - start) * easeOut);
+
+            element.textContent = isPercentage ? `${current}%` : current;
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            }
+        };
+
+        requestAnimationFrame(animate);
     }
 
     /**
@@ -101,16 +205,35 @@ class ResultPage {
      */
     updateWrongQuestions(questions, exerciseData) {
         const wrongQuestions = questions.filter(q => !q.isCorrect);
+        const wrongSection = document.getElementById('wrongSection');
         const container = document.getElementById('wrongQuestionsList');
+
+        // 根据是否有错题显示/隐藏区域
+        if (wrongSection) {
+            wrongSection.style.display = wrongQuestions.length > 0 ? 'block' : 'none';
+        }
 
         if (container) {
             if (wrongQuestions.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #4caf50;">🎉 太棒了！没有错题！</p>';
+                // 无错题时的显示
+                container.innerHTML = `
+                    <div class="wrong-item" style="background: linear-gradient(145deg, #E8F8F5 0%, #F0FFF9 100%); border-color: #7EDCD2;">
+                        <span class="emoji">🎉</span>
+                        <span style="color: #1A6B5F; font-weight: 600;">太棒了！本次练习全部正确！</span>
+                    </div>
+                `;
             } else {
                 container.innerHTML = wrongQuestions.map((q, index) => `
                     <div class="wrong-item">
-                        <span class="emoji">❌</span>
-                        <span>${index + 1}. ${q.text} (你的答案: ${q.userAnswer || '未答'})</span>
+                        <span class="emoji">📝</span>
+                        <div style="flex: 1;">
+                            <div class="question">${q.text}</div>
+                            <div style="margin-top: 4px; font-size: 12px;">
+                                正确答案: <span class="answer-correct">${q.answer}</span>
+                                <span style="margin: 0 6px; color: var(--color-text-light);">|</span>
+                                你的答案: <span class="answer-wrong">${q.userAnswer || '未答'}</span>
+                            </div>
+                        </div>
                     </div>
                 `).join('');
             }
@@ -122,8 +245,17 @@ class ResultPage {
             // 转换为 analyzeWrongQuestionTypes 期望的格式
             const formattedWrongQuestions = wrongQuestions.map(q => ({ question: q }));
             const typeAnalysis = this.scoreCalculator.analyzeWrongQuestionTypes(formattedWrongQuestions);
-            recommendationElement.textContent = `📝 ${typeAnalysis.recommendation}`;
+
+            recommendationElement.innerHTML = `
+                <div class="recommendation-title">
+                    <span class="emoji">💡</span>
+                    <span>学习建议</span>
+                </div>
+                <div>${typeAnalysis.recommendation}</div>
+            `;
             recommendationElement.style.display = 'block';
+        } else if (recommendationElement) {
+            recommendationElement.style.display = 'none';
         }
     }
 
@@ -170,6 +302,12 @@ class ResultPage {
         if (container) {
             container.innerHTML = '';
         }
+
+        // 隐藏错题区域和建议区域
+        const wrongSection = document.getElementById('wrongSection');
+        const recommendation = document.getElementById('recommendation');
+        if (wrongSection) wrongSection.style.display = 'none';
+        if (recommendation) recommendation.style.display = 'none';
     }
 }
 

@@ -20,36 +20,38 @@
         <!-- ==================== 首页 ==================== -->
         <div id="homePage">
             <div class="header">
-                <h1 class="header-title">📚 数学训练器</h1>
-                <p class="header-subtitle">专注练习，提升计算能力</p>
+                <div class="header-icon">📚</div>
+                <h1 class="header-title">数学训练器</h1>
+                <p class="header-subtitle">趣味练习，快乐成长</p>
             </div>
 
             <div class="mode-section">
-                <h2 class="mode-title">🎯 选择练习模式</h2>
+                <h2 class="mode-title">选择练习模式</h2>
                 <div class="mode-list">
                     <div class="mode-item" data-mode="15">
                         <div class="bullet"></div>
                         <div class="text">15题模式</div>
-                        <div class="emoji">⭐</div>
+                        <div class="emoji">🌟</div>
                         <div class="best-score" id="bestScore15" style="display: none;"></div>
                     </div>
                     <div class="mode-item" data-mode="25">
                         <div class="bullet"></div>
                         <div class="text">25题模式</div>
-                        <div class="emoji">⭐⭐</div>
+                        <div class="emoji">🌟🌟</div>
                         <div class="best-score" id="bestScore25" style="display: none;"></div>
                     </div>
                     <div class="mode-item" data-mode="35">
                         <div class="bullet"></div>
                         <div class="text">35题模式</div>
-                        <div class="emoji">⭐⭐⭐</div>
+                        <div class="emoji">🌟🌟🌟</div>
                         <div class="best-score" id="bestScore35" style="display: none;"></div>
                     </div>
                 </div>
             </div>
 
             <button class="start-btn" id="startBtn" disabled>
-                🚀 开始练习
+                <span class="btn-icon">🚀</span>
+                <span>开始练习</span>
             </button>
 
             <div class="progress-container">
@@ -71,58 +73,62 @@
                     <span id="timer">00:00</span>
                 </div>
                 <div class="exercise-header-item">
-                    <span class="emoji">💯</span>
+                    <span class="emoji">⭐</span>
                     <span id="score">0</span>
                 </div>
             </div>
 
-            <div class="progress-bar" style="margin-bottom: 20px;">
-                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            <div class="exercise-progress">
+                <div class="progress-dots" id="progressDots">
+                    <!-- 进度点将通过JS动态生成 -->
+                </div>
             </div>
 
             <div class="question-container">
-                <div class="question-number">第 <span id="currentQuestion">1</span> 题 / 共 15 题</div>
+                <div class="question-number">第 <span id="currentQuestion">1</span> 题</div>
                 <div class="question-text" id="questionText">47 + 38 = ?</div>
                 <input type="number" class="answer-input" placeholder="输入答案" id="answerInput" autofocus>
-                <button class="submit-btn" id="submitBtn">✓ 提交答案</button>
+                <button class="submit-btn" id="submitBtn">
+                    <span>✓</span>
+                    <span>提交答案</span>
+                </button>
             </div>
         </div>
 
         <!-- ==================== 结果页 ==================== -->
         <div id="resultPage" class="hidden">
             <div class="result-header">
-                <h1 class="result-title">
-                    🎉 练习完成
-                </h1>
-                <p class="result-subtitle">继续加油，你会做得更好！</p>
-            </div>
-
-            <div class="result-card">
-                <div class="result-row">
-                    <span class="result-label">
-                        <span class="emoji">💯</span> 总分
-                    </span>
-                    <span class="result-value" id="finalScore">90</span>
-                </div>
-                <div class="result-row">
-                    <span class="result-label">
-                        <span class="emoji">✅</span> 正确率
-                    </span>
-                    <span class="result-value" id="finalAccuracy">90%</span>
-                </div>
-                <div class="result-row">
-                    <span class="result-label">
-                        <span class="emoji">⏱️</span> 用时
-                    </span>
-                    <span class="result-value" id="finalTime">5分32秒</span>
-                </div>
+                <div class="result-icon" id="resultEmoji">🎉</div>
+                <h1 class="result-title" id="resultTitle">练习完成</h1>
+                <p class="result-subtitle" id="resultSubtitle">继续加油，你会做得更好！</p>
             </div>
 
             <div class="grade-info" id="gradeInfo">
                 <!-- 等级信息将通过JS动态插入 -->
             </div>
 
-            <div class="wrong-section">
+            <div class="result-card">
+                <div class="result-row">
+                    <span class="result-label">
+                        <span class="emoji">⭐</span> 总分
+                    </span>
+                    <span class="result-value" id="finalScore">0</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">
+                        <span class="emoji">✅</span> 正确率
+                    </span>
+                    <span class="result-value" id="finalAccuracy">0%</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">
+                        <span class="emoji">⏱️</span> 用时
+                    </span>
+                    <span class="result-value" id="finalTime">00:00</span>
+                </div>
+            </div>
+
+            <div class="wrong-section" id="wrongSection" style="display: none;">
                 <h3 class="section-title">
                     <span class="emoji">📝</span> 错题分析
                 </h3>
@@ -137,10 +143,12 @@
 
             <div class="action-buttons">
                 <button class="btn btn-primary" id="restartBtn">
-                    <span class="emoji">🔄</span> 再练一次
+                    <span class="emoji">🔄</span>
+                    <span>再练一次</span>
                 </button>
                 <button class="btn btn-secondary" id="homeBtn">
-                    <span class="emoji">🏠</span> 返回首页
+                    <span class="emoji">🏠</span>
+                    <span>返回首页</span>
                 </button>
             </div>
         </div>
