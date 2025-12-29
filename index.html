@@ -87,11 +87,41 @@
             <div class="question-container">
                 <div class="question-number">第 <span id="currentQuestion">1</span> 题</div>
                 <div class="question-text" id="questionText">47 + 38 = ?</div>
-                <input type="number" class="answer-input" placeholder="输入答案" id="answerInput" autofocus>
-                <button class="submit-btn" id="submitBtn">
-                    <span>✓</span>
-                    <span>提交答案</span>
-                </button>
+                <div class="answer-display" id="answerDisplay">
+                    <span class="answer-value" id="answerValue"></span>
+                    <span class="answer-cursor"></span>
+                </div>
+            </div>
+
+            <!-- 自定义数字键盘 -->
+            <div class="numpad" id="numpad">
+                <div class="numpad-row">
+                    <button class="numpad-key" data-value="1">1</button>
+                    <button class="numpad-key" data-value="2">2</button>
+                    <button class="numpad-key" data-value="3">3</button>
+                </div>
+                <div class="numpad-row">
+                    <button class="numpad-key" data-value="4">4</button>
+                    <button class="numpad-key" data-value="5">5</button>
+                    <button class="numpad-key" data-value="6">6</button>
+                </div>
+                <div class="numpad-row">
+                    <button class="numpad-key" data-value="7">7</button>
+                    <button class="numpad-key" data-value="8">8</button>
+                    <button class="numpad-key" data-value="9">9</button>
+                </div>
+                <div class="numpad-row">
+                    <button class="numpad-key numpad-key-action" data-action="clear">C</button>
+                    <button class="numpad-key" data-value="0">0</button>
+                    <button class="numpad-key numpad-key-action" data-action="backspace">⌫</button>
+                </div>
+                <div class="numpad-row">
+                    <button class="numpad-key numpad-key-negative" data-action="negative">±</button>
+                    <button class="numpad-key numpad-key-submit" data-action="submit">
+                        <span>✓</span>
+                        <span>确定</span>
+                    </button>
+                </div>
             </div>
         </div>
 

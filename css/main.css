@@ -965,3 +965,203 @@ body::before {
 .count-up {
   transition: all 0.3s ease;
 }
+
+/* ==================== 自定义数字键盘样式 ==================== */
+
+/* 答案显示区域（替代 input） */
+.answer-display {
+  width: 100%;
+  max-width: 200px;
+  min-height: 60px;
+  margin: 0 auto 16px;
+  padding: 12px 24px;
+  background: var(--color-white);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+}
+
+.answer-display:focus-within,
+.answer-display.active {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(255, 139, 139, 0.15);
+}
+
+.answer-display.correct {
+  border-color: var(--color-mint);
+  background: rgba(126, 220, 210, 0.1);
+  animation: correctShake 0.5s ease;
+}
+
+.answer-display.wrong {
+  border-color: var(--color-coral);
+  background: rgba(255, 139, 139, 0.1);
+  animation: wrongShake 0.5s ease;
+}
+
+.answer-value {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: 'SF Mono Display', 'Courier New', monospace;
+  color: var(--color-text-primary);
+  letter-spacing: 2px;
+}
+
+.answer-cursor {
+  width: 3px;
+  height: 36px;
+  background: var(--primary-color);
+  margin-left: 2px;
+  animation: blink 1s infinite;
+  border-radius: 2px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* 数字键盘容器 */
+.numpad {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--color-bg-pattern);
+  border-radius: var(--radius-xl);
+  animation: slideInUp 0.4s ease;
+}
+
+.numpad-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.numpad-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 数字键 */
+.numpad-key {
+  flex: 1;
+  height: 56px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  font-family: 'SF Mono Display', 'Courier New', monospace;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.numpad-key:hover {
+  background: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.numpad-key:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* 功能键样式 */
+.numpad-key-action {
+  background: linear-gradient(135deg, #E8E0D5 0%, #F5EFE6 100%);
+  color: var(--color-text-secondary);
+  font-size: 20px;
+}
+
+.numpad-key-action:hover {
+  background: linear-gradient(135deg, #DDD5CA 0%, #EBE5DC 100%);
+}
+
+/* 正负号键 */
+.numpad-key-negative {
+  flex: 1;
+  background: linear-gradient(135deg, var(--color-lavender-light) 0%, #E8E0F0 100%);
+  color: var(--color-text-primary);
+  font-size: 20px;
+}
+
+.numpad-key-negative:hover {
+  background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-lavender-light) 100%);
+}
+
+/* 确定键样式 */
+.numpad-key-submit {
+  flex: 2;
+  background: var(--primary-gradient);
+  color: white;
+  font-size: 18px;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(255, 139, 139, 0.35);
+}
+
+.numpad-key-submit:hover {
+  box-shadow: 0 6px 20px rgba(255, 139, 139, 0.45);
+  transform: translateY(-2px);
+}
+
+.numpad-key-submit:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.numpad-key-submit span:first-child {
+  font-size: 20px;
+}
+
+/* 移动端优化 */
+@media (max-width: 480px) {
+  .numpad {
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .numpad-key {
+    height: 52px;
+    font-size: 22px;
+  }
+
+  .numpad-row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .answer-display {
+    min-height: 52px;
+    padding: 10px 20px;
+  }
+
+  .answer-value {
+    font-size: 28px;
+  }
+
+  .answer-cursor {
+    height: 32px;
+  }
+}
+
+/* 小屏幕进一步优化 */
+@media (max-width: 360px) {
+  .numpad-key {
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .numpad-key-submit {
+    font-size: 16px;
+  }
+}

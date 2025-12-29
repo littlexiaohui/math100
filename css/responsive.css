@@ -17,8 +17,12 @@
         font-size: 48px;
     }
 
-    .answer-input {
-        font-size: 26px;
+    .answer-display {
+        min-height: 56px;
+    }
+
+    .answer-value {
+        font-size: 28px;
     }
 }
 
@@ -72,14 +76,27 @@
         font-size: 40px;
     }
 
-    .answer-input {
-        font-size: 24px;
-        padding: 14px 18px;
+    .answer-display {
+        min-height: 50px;
+        padding: 10px 16px;
     }
 
-    .submit-btn {
-        padding: 14px 20px;
-        font-size: 14px;
+    .answer-value {
+        font-size: 24px;
+    }
+
+    .numpad {
+        padding: 10px;
+    }
+
+    .numpad-key {
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .numpad-row {
+        gap: 8px;
+        margin-bottom: 8px;
     }
 
     .exercise-header {
@@ -165,10 +182,23 @@
         letter-spacing: 2px;
     }
 
-    .answer-input {
-        font-size: 22px;
-        padding: 12px 16px;
+    .answer-display {
+        min-height: 46px;
+        padding: 8px 14px;
         max-width: 160px;
+    }
+
+    .answer-value {
+        font-size: 22px;
+    }
+
+    .numpad-key {
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .numpad-key-submit {
+        font-size: 14px;
     }
 
     .question-container {
@@ -278,14 +308,27 @@
         margin-bottom: 16px;
     }
 
-    .answer-input {
-        font-size: 20px;
-        padding: 10px 16px;
+    .answer-display {
+        min-height: 42px;
+        padding: 8px 12px;
     }
 
-    .submit-btn {
-        padding: 12px 16px;
-        margin-top: 12px;
+    .answer-value {
+        font-size: 20px;
+    }
+
+    .numpad {
+        padding: 8px;
+    }
+
+    .numpad-key {
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .numpad-row {
+        gap: 6px;
+        margin-bottom: 6px;
     }
 
     .result-card {
@@ -345,8 +388,12 @@
         transform: scale(0.98);
     }
 
-    .answer-input {
-        font-size: 16px;
+    .numpad-key:hover {
+        transform: none;
+    }
+
+    .numpad-key:active {
+        transform: scale(0.96);
     }
 
     .wrong-item:hover {

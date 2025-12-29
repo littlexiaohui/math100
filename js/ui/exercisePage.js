@@ -15,6 +15,7 @@ class ExercisePage {
         this.wrongCount = 0;
         this.questionCount = 0;
         this.questionResults = []; // 记录每题的结果
+        this.currentAnswer = ''; // 当前输入的答案
 
         this.init();
     }
@@ -30,20 +31,127 @@ class ExercisePage {
      * 绑定事件
      */
     bindEvents() {
-        // 提交答案按钮
-        const submitBtn = document.getElementById('submitBtn');
-        if (submitBtn) {
-            submitBtn.addEventListener('click', () => this.handleSubmit());
+        // 绑定数字键盘事件
+        const numpad = document.getElementById('numpad');
+        if (numpad) {
+            numpad.addEventListener('click', (e) => this.handleNumpadClick(e));
         }
 
-        // 回车提交
-        const answerInput = document.getElementById('answerInput');
-        if (answerInput) {
-            answerInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
+        // 保留键盘输入支持（桌面端）
+        document.addEventListener('keydown', (e) => this.handleKeyDown(e));
+    }
+
+    /**
+     * 处理数字键盘点击
+     * @param {Event} e - 点击事件
+     */
+    handleNumpadClick(e) {
+        const key = e.target.closest('.numpad-key');
+        if (!key) return;
+
+        const value = key.dataset.value;
+        const action = key.dataset.action;
+
+        if (value !== undefined) {
+            // 数字键
+            this.appendDigit(value);
+        } else if (action) {
+            // 功能键
+            switch (action) {
+                case 'clear':
+                    this.clearAnswer();
+                    break;
+                case 'backspace':
+                    this.deleteLastDigit();
+                    break;
+                case 'negative':
+                    this.toggleNegative();
+                    break;
+                case 'submit':
                     this.handleSubmit();
-                }
-            });
+                    break;
+            }
+        }
+    }
+
+    /**
+     * 处理键盘按键（桌面端支持）
+     * @param {KeyboardEvent} e - 键盘事件
+     */
+    handleKeyDown(e) {
+        // 只在答题页可见时响应
+        const exercisePage = document.getElementById('exercisePage');
+        if (exercisePage.classList.contains('hidden')) return;
+
+        if (e.key >= '0' && e.key <= '9') {
+            this.appendDigit(e.key);
+        } else if (e.key === 'Backspace') {
+            this.deleteLastDigit();
+        } else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
+            this.clearAnswer();
+        } else if (e.key === '-') {
+            this.toggleNegative();
+        } else if (e.key === 'Enter') {
+            this.handleSubmit();
+        }
+    }
+
+    /**
+     * 添加数字
+     * @param {string} digit - 数字字符
+     */
+    appendDigit(digit) {
+        // 限制输入长度（100以内运算结果不超过4位，考虑负数5位）
+        const maxLength = this.currentAnswer.startsWith('-') ? 5 : 4;
+        if (this.currentAnswer.replace('-', '').length >= 4) return;
+
+        // 避免开头多个0
+        if (this.currentAnswer === '0' || this.currentAnswer === '-0') {
+            this.currentAnswer = this.currentAnswer.startsWith('-') ? '-' + digit : digit;
+        } else {
+            this.currentAnswer += digit;
+        }
+
+        this.updateAnswerDisplay();
+    }
+
+    /**
+     * 删除最后一个数字
+     */
+    deleteLastDigit() {
+        if (this.currentAnswer.length > 0) {
+            this.currentAnswer = this.currentAnswer.slice(0, -1);
+            this.updateAnswerDisplay();
+        }
+    }
+
+    /**
+     * 清空答案
+     */
+    clearAnswer() {
+        this.currentAnswer = '';
+        this.updateAnswerDisplay();
+    }
+
+    /**
+     * 切换正负号
+     */
+    toggleNegative() {
+        if (this.currentAnswer.startsWith('-')) {
+            this.currentAnswer = this.currentAnswer.slice(1);
+        } else if (this.currentAnswer !== '' && this.currentAnswer !== '0') {
+            this.currentAnswer = '-' + this.currentAnswer;
+        }
+        this.updateAnswerDisplay();
+    }
+
+    /**
+     * 更新答案显示
+     */
+    updateAnswerDisplay() {
+        const answerValue = document.getElementById('answerValue');
+        if (answerValue) {
+            answerValue.textContent = this.currentAnswer;
         }
     }
 
@@ -57,6 +165,7 @@ class ExercisePage {
         this.correctCount = 0;
         this.wrongCount = 0;
         this.questionResults = [];
+        this.currentAnswer = '';
 
         // 重置题目生成器
         this.questionGenerator.reset();
@@ -146,16 +255,20 @@ class ExercisePage {
             // 更新题目文本
             document.getElementById('questionText').textContent = question.text;
 
-            // 清空输入框并聚焦
-            const answerInput = document.getElementById('answerInput');
-            answerInput.value = '';
-            answerInput.classList.remove('correct', 'wrong');
-            answerInput.focus();
+            // 清空答案并重置显示
+            this.currentAnswer = '';
+            this.updateAnswerDisplay();
+
+            const answerDisplay = document.getElementById('answerDisplay');
+            if (answerDisplay) {
+                answerDisplay.classList.remove('correct', 'wrong');
+                answerDisplay.classList.add('active');
+            }
 
             // 更新进度点
             this.updateProgressDots();
 
-            // 更新得分显示（模拟）
+            // 更新得分显示
             const score = this.correctCount * 10;
             document.getElementById('score').textContent = score;
 
@@ -168,16 +281,16 @@ class ExercisePage {
      * 处理提交答案
      */
     handleSubmit() {
-        const answerInput = document.getElementById('answerInput');
-        const userAnswer = parseInt(answerInput.value);
+        const userAnswer = parseInt(this.currentAnswer);
+        const answerDisplay = document.getElementById('answerDisplay');
 
-        if (!userAnswer && userAnswer !== 0) {
+        if (isNaN(userAnswer)) {
             // 轻微震动反馈
-            answerInput.style.animation = 'none';
-            answerInput.offsetHeight; // 触发重绘
-            answerInput.style.animation = 'wrongShake 0.5s ease';
-            answerInput.placeholder = '快写下答案吧！';
-            answerInput.focus();
+            if (answerDisplay) {
+                answerDisplay.style.animation = 'none';
+                answerDisplay.offsetHeight; // 触发重绘
+                answerDisplay.style.animation = 'wrongShake 0.5s ease';
+            }
             return;
         }
 
@@ -194,11 +307,17 @@ class ExercisePage {
         if (result.isCorrect) {
             this.correctCount++;
             // 正确动画
-            answerInput.classList.add('correct');
+            if (answerDisplay) {
+                answerDisplay.classList.remove('active');
+                answerDisplay.classList.add('correct');
+            }
         } else {
             this.wrongCount++;
             // 错误动画
-            answerInput.classList.add('wrong');
+            if (answerDisplay) {
+                answerDisplay.classList.remove('active');
+                answerDisplay.classList.add('wrong');
+            }
         }
 
         // 短暂延迟后进入下一题
@@ -305,6 +424,7 @@ class ExercisePage {
         this.wrongCount = 0;
         this.questions = [];
         this.questionResults = [];
+        this.currentAnswer = '';
         this.timer.reset();
     }
 }
